@@ -65,6 +65,7 @@
               {{ sonarr_container_network }}
           register: sonarr_network_deletion_result
           changed_when: sonarr_container_network in sonarr_network_deletion_result.stdout
+          failed_when: sonarr_network_deletion_result.rc != 0 and 'not found' not in sonarr_network_deletion_result.stderr
 
 - name: Check existence of Sonarr local data path
   ansible.builtin.stat:
