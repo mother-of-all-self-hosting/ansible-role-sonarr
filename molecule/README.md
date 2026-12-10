@@ -43,7 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there is one testing scenario available.
+Currently these testing scenarios are available:
 
 ### `default`
 
@@ -60,6 +60,10 @@ The scenario deliberately runs Sonarr away from every value it would fall back t
 It also asserts that the version Sonarr reports over its API is the `sonarr_version` that `defaults/main.yml` pins.
 
 Two things this scenario deliberately does *not* rely on, both established by running the image by hand: Sonarr's single-page web UI answers `200` on every path, including paths that do not exist; and a Sonarr that aborts at startup leaves s6 holding the container open, so the systemd unit still reports `active`.
+
+### `default-stale-container`
+
+Tests that Sonarr is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ## Running
 
