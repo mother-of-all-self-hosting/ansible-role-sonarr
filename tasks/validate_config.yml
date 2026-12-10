@@ -25,6 +25,12 @@
     - sonarr_uid
     - sonarr_gid
 
+- name: Fail if Sonarr architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ sonarr_architecture }}`) which is not currently supported.
+  when: "sonarr_architecture not in ['amd64', 'arm64']"
+
 - name: Run if Traefik is enabled
   when: sonarr_container_labels_traefik_enabled | bool
   block:
