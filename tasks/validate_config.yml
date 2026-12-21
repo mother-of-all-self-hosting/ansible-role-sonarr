@@ -15,6 +15,8 @@
     - { "old": "sonarr_timezone", "new": "sonarr_environment_variables_tz" }
     - { "old": "sonarr_container_additional_environment_variables", "new": "sonarr_environment_variables_additional_variables" }
     - { "old": "sonarr_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
+    - { "old": "sonarr_http_header_xss_protection", "new": "<removed> (deprecated; use sonarr_http_header_content_security_policy instead)" }
+    - { "old": "sonarr_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
 
 - name: Fail if required Sonarr settings not defined
   ansible.builtin.fail:
